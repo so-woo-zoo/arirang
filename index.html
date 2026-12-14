@@ -180,6 +180,19 @@
   .maps img{width:100%;height:auto;display:block;max-height:340px;object-fit:contain}
   @media (max-width:640px){.maps{grid-template-columns:1fr}}
   .seat-grid{display:block}
+  .dates{display:grid;grid-template-columns:1fr;gap:0 16px}
+  @media print{
+    .dates{grid-template-columns:1fr 1fr;align-items:start}
+    .dates .h3{font-size:13px}
+    .maps{margin-top:8px;gap:12px}
+    .maps figure{padding:6px}
+    .maps img{max-height:170px}
+    .seat-grid{display:grid !important;grid-template-columns:0.9fr 1.1fr;gap:14px;align-items:start}
+    .seat-grid .maps{margin-top:0}
+    .hero .nav{display:none}
+    .dates .big th,.dates .big td{padding:2px 6px;font-size:13px}
+    .seat-grid table th,.seat-grid table td{padding:3px 8px}
+  }
 </style>
 </head>
 <body>
@@ -197,13 +210,13 @@
   <section>
     <h2 class="sec-title">公演日程・会場</h2>
     <div class="sec-body">
-      <div class="h3" style="margin-top:4px">札幌：大和ハウス プレミストドーム（札幌ドーム）で2公演</div>
+      <div class="dates"><div><div class="h3" style="margin-top:4px">札幌：大和ハウス プレミストドーム（札幌ドーム）で2公演</div>
       <table class="big">
         <tr><th>公演日</th><th>開場</th><th>開演</th></tr>
         <tr><td class="h">2027/3/27（土）</td><td>15:00</td><td>17:00</td></tr>
         <tr><td class="h">2027/3/28（日）</td><td>14:00</td><td>16:00</td></tr>
-      </table>
-      <div class="h3">東京：MUFGスタジアム（国立競技場）で7公演</div>
+      </table></div>
+      <div><div class="h3" style="margin-top:4px">東京：MUFGスタジアム（国立競技場）で7公演</div>
       <table class="big">
         <tr><th>公演日</th><th>開場</th><th>開演</th></tr>
         <tr><td class="h">2027/4/8（木）</td><td>15:00</td><td>18:00</td></tr>
@@ -213,7 +226,7 @@
         <tr><td class="h">2027/4/25（日）</td><td>15:00</td><td>18:00</td></tr>
         <tr><td class="h">2027/4/27（火）</td><td>15:00</td><td>18:00</td></tr>
         <tr><td class="h">2027/4/28（水）</td><td>13:00</td><td>16:00</td></tr>
-      </table>
+      </table></div></div>
     </div>
   </section>
 
@@ -238,10 +251,10 @@
           </ul>
         </div>
 
-      </div>
       <div class="maps">
         <figure><figcaption>札幌（A席なし）</figcaption><img src="sapporo/seatmap_sapporo.webp" alt="札幌ドームの座席レイアウト。中央にSTAGE、そのまわりにVVIP席（赤）、VIP席（オレンジ）、外側にSS席（青）、いちばん外側にS席（黄緑）"></figure>
         <figure><figcaption>東京</figcaption><img src="tokyo/seatmap_tokyo.webp" alt="国立競技場の座席レイアウト。中央にX字形（斜め十字）のSTAGEと花道、そのまわりにVVIP席（赤）とVIP席（オレンジ）、外側にSS席（青）、さらに外側にS席（黄緑）、外周の左右（左上・左下・右上・右下）にA席（くすんだ青）"></figure>
+      </div>
       </div>
 
       <table style="margin-top:22px">
