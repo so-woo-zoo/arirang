@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTS WORLD TOUR 'ARIRANG' 札幌・東京公演まとめ</title>
+<style>
+  :root{
+    --red:#d7002a; --red-soft:#fde8ec; --black:#151515; --gray:#f1f1f1;
+    --line:#c9c9c9; --text:#1d1d1d; --muted:#666;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(#f6f4ef,#e9e6df);color:var(--text);
+       font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.6;font-size:15px}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+  .hero{background:var(--black);color:#fff;text-align:center;padding:28px 16px 22px}
+  .hero .tour{display:inline-block;background:var(--red);font-weight:700;letter-spacing:.12em;padding:6px 18px;font-size:clamp(13px,2.8vw,18px)}
+  .hero h1{margin:14px 0 4px;font-size:clamp(22px,4.5vw,32px);font-weight:700;letter-spacing:.04em}
+  .hero p{margin:0;color:#ccc;font-size:14px}
+  section{background:#fff;margin-top:28px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .sec-title{background:var(--red);color:#fff;text-align:center;font-weight:700;
+       font-size:clamp(18px,3.6vw,24px);padding:10px 12px;margin:0;letter-spacing:.04em}
+  .sec-body{padding:18px 16px 20px}
+  .bar{display:flex;margin:0 0 14px}
+  .bar .l{background:var(--red);color:#fff;font-weight:700;padding:6px 14px;font-size:16px;white-space:nowrap}
+  .bar .r{background:var(--black);color:#fff;font-weight:700;padding:6px 14px;font-size:15px;flex:1;display:flex;align-items:center}
+  .pink{background:var(--red-soft);color:var(--red);font-weight:700;padding:6px 12px;margin:0 0 14px;font-size:15px}
+  .lead{font-weight:700;font-size:16px;margin:0 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{background:var(--black);color:#fff;font-weight:700;padding:9px 8px;border:2px solid #fff}
+  td{border:1px solid var(--line);padding:9px 8px;text-align:center;background:#fff}
+  td.h{background:var(--gray);font-weight:700}
+  .red{color:var(--red);font-weight:700}
+  .big td{font-size:17px;font-weight:700}
+  .limit th:nth-child(2),.limit td:nth-child(2){white-space:nowrap}
+  .contact{margin-top:8px;padding:6px 12px;border:1px solid #d9d9d9;border-radius:4px;background:#fafafa;
+    font-size:.9em;color:#555;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+  .contact-label{font-weight:700;color:#333}
+  .contact a{color:inherit}
+  .comp{table-layout:fixed}
+  .comp th:first-child,.comp td:first-child{white-space:nowrap}
+  .items td:nth-child(3),.items th:nth-child(3){white-space:nowrap}
+  .items td:nth-child(2){font-size:.9em}
+  .note{color:var(--muted);font-size:14px;margin:10px 0 0}
+  .alert{color:var(--red);font-weight:700;font-size:15px;margin:12px 0 0}
+  ul.dots{margin:10px 0 0;padding:0;list-style:none}
+  ul.dots li{position:relative;padding-left:18px;margin:6px 0}
+  ul.dots li::before{content:"";position:absolute;left:2px;top:.65em;width:7px;height:7px;background:var(--red)}
+  .sub{background:var(--black);color:#fff;text-align:center;font-weight:700;font-size:16px;padding:7px;margin:22px 0 0}
+  .sub + .pink{text-align:center;margin:0;border-left:2px solid var(--black);border-right:2px solid var(--black)}
+  .box{border:2px solid var(--black);border-top:none;padding:10px 16px 14px}
+  .warn{border:2px solid var(--red);background:var(--red-soft);padding:12px 16px;margin:14px 0 8px}
+  .warn-title{margin:0;font-weight:700;font-size:15px}
+  .warn-tag{display:inline-block;background:var(--red);color:#fff;font-size:12px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+  .warn ul.dots{margin-top:6px}
+  .ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 8px;align-items:stretch}
+  .ex{border:2px solid var(--black);display:flex;flex-direction:column}
+  .ex.ng{border-color:var(--red)}
+  .ex-title{margin:0;background:var(--black);color:#fff;font-weight:700;text-align:center;padding:4px 8px}
+  .ex.ng .ex-title{background:var(--red)}
+  .case{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 14px;border-top:1px solid #e3e3e3}
+  .ex-title + .case{border-top:none}
+  .case-head{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+  .ctag{display:inline-block;font-size:.78em;font-weight:700;padding:1px 6px;border:1px solid var(--black);background:#fff;line-height:1.4;white-space:nowrap}
+  .ctag.s1{background:var(--black);color:#fff}
+  .ctag.s2{background:var(--gray)}
+  .ctag.won{background:var(--gray)}
+  .ctag.bad{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+  .case-body{display:grid;grid-template-columns:96px 1fr 28px;align-items:center;column-gap:10px}
+  .people{--pw:60px;display:grid;grid-template-columns:var(--pw) 16px var(--pw);justify-content:center;align-items:center;column-gap:10px}
+  .people.free{display:flex;gap:10px}
+  .people > .swap{grid-column:1/-1}
+  .swap .row{display:grid !important;grid-template-columns:var(--pw) 16px var(--pw);column-gap:10px;align-items:center}
+  .chips.vert{width:var(--pw)}
+  .people .plus,.people .arrow{width:14px;text-align:center}
+  .pp{display:flex;flex-direction:column;align-items:center;gap:2px;width:60px}
+  .pi{width:26px;height:26px;fill:var(--black)}
+  .pi.non{fill:#fff;stroke:#888;stroke-width:1.5;stroke-dasharray:2 1.5}
+  .pi.mo{fill:#666}
+  .pp .role{font-size:.7em;color:#666;line-height:1.2}
+  .mem{font-size:.72em;font-weight:700;padding:0 5px;min-width:48px;text-align:center;box-sizing:border-box;border:1px solid var(--black);line-height:1.4;white-space:nowrap}
+  .mem.jp{background:var(--black);color:#fff}
+  .mem.mo{background:#666;border-color:#666;color:#fff}
+  .mem.non{background:#fff;color:#666;border:1px dashed #888}
+  .pp.bad .pi{fill:var(--red)}
+  .pp.bad .pi.non{fill:var(--red-soft);stroke:var(--red)}
+  .pp.bad .mem{background:var(--red);border-color:var(--red);color:#fff}
+  .plus,.arrow{font-weight:700;color:#888}
+  .chips{display:flex;gap:4px;flex-wrap:wrap}
+  .chips.vert{flex-direction:column;align-items:stretch;gap:3px;text-align:center}
+  .swap{display:flex;flex-direction:column;gap:4px}
+  .swap .row{display:flex;align-items:center;gap:10px}
+  .mark{justify-self:end;font-size:26px;font-weight:700;line-height:1}
+  .ok .mark{color:var(--black)}
+  .ng .mark{color:var(--red)}
+  .ex-legend{margin:12px 0 0;font-size:.85em;color:#444;display:flex;align-items:center;gap:2px}
+  .ex-legend .pi{width:16px;height:16px}
+  .case-why{margin:5px 0 0;font-size:.85em;color:#444}
+  .ng .case-why{color:var(--red)}
+  .case-why{text-align:center;background:var(--gray);padding:2px 8px;margin-top:6px !important}
+  .ng .case-why{background:var(--red-soft)}
+  .h3{border-left:6px solid var(--red);padding-left:10px;font-weight:700;font-size:16px;margin:22px 0 6px}
+  .seat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .seat-grid img{width:100%;height:auto;display:block}
+  .cap{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
+  .chip{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-1px}
+  .src{font-size:13px;color:var(--muted)}
+  .src a{color:#333;word-break:break-all}
+  .tag{display:inline-block;font-size:12px;border:1px solid var(--red);color:var(--red);padding:0 6px;margin-left:6px;vertical-align:2px;font-weight:700}
+  @media (max-width:640px){
+    .seat-grid{grid-template-columns:1fr}
+    table{font-size:13px} .big td{font-size:15px}
+    .bar{flex-direction:column} .bar .r{font-size:15px}
+  }
+  @page{size:A4;margin:9mm 9mm}
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff;font-size:10.5px;line-height:1.6}
+    .wrap{max-width:none;padding:0}
+    a{color:inherit;text-decoration:none}
+    .sec-title,.sub,.h3,.lead,.warn-title{break-after:avoid}
+    table,tr,.warn,.box,figure,ul.dots li,.pink,.keep{break-inside:avoid}
+    section:nth-of-type(3){break-before:page}
+    section:nth-of-type(7),section:nth-of-type(8){break-inside:avoid}
+
+    .hero{padding:14px 12px 12px}
+    .hero .tour{font-size:12px;padding:3px 12px}
+    .hero h1{font-size:20px;margin:8px 0 2px}
+    .hero p{font-size:11px}
+
+    section{box-shadow:none;margin-top:16px}
+    .sec-title{font-size:15px !important;padding:6px 10px}
+    .sec-body{padding:12px 12px 12px}
+    .lead,.h3,.sub,.warn-title{font-size:13px}
+    .lead{margin:2px 0 8px}
+    .h3{margin:14px 0 6px}
+    .sub{padding:5px;margin-top:12px}
+    .pink{font-size:12px;padding:5px 10px}
+
+    table{font-size:10.5px}
+    th,td{padding:5px 8px;line-height:1.45}
+    .big td{font-size:12px}
+    .items{font-size:9.5px;margin-top:10px !important}
+    .items th,.items td{padding:3px 6px;line-height:1.4}
+
+    ul.dots{margin-top:8px}
+    ul.dots li{margin:3px 0;line-height:1.6}
+    .note{font-size:10.5px;margin-top:6px;line-height:1.6}
+    .alert{font-size:12px;margin:10px 0 8px}
+    .warn{padding:8px 12px;margin:10px 0}
+    .ex-legend{margin:8px 0 0;break-after:avoid}
+    .ex-grid{margin:4px 0 6px;break-inside:avoid}
+    section:nth-of-type(n+6){margin-top:10px}
+    section:nth-of-type(n+6) .h3{margin:10px 0 4px}
+    section:nth-of-type(n+6) ul.dots li{margin:2px 0;line-height:1.5}
+    .case{padding:2px 12px}
+    .ex-title{padding:3px 8px}
+    .swap{gap:2px}
+    .case-body{grid-template-columns:84px 1fr 22px}
+    .pp{width:54px}
+    .people{--pw:54px}
+    .pi{width:17px;height:17px}
+    .case{padding:4px 8px}
+    .pi{width:20px;height:20px}
+    .mark{font-size:20px}
+    .case-why{margin-top:2px !important;padding:0 8px;line-height:1.35}
+    .box{padding:8px 12px 10px}
+    .src{font-size:10px}
+
+    .seat-grid{grid-template-columns:1fr 0.7fr;gap:18px;align-items:center}
+    .seat-grid figure{padding:6px 14px}
+    section:nth-of-type(1) .big th,section:nth-of-type(1) .big td{padding:3px 8px}
+    .seat-grid + table{margin-top:8px !important}
+  }
+  .hero .nav{margin-top:10px;font-size:14px;color:#ccc}
+  .hero .nav a{color:#fff;font-weight:700;text-decoration:underline;margin:0 4px}
+  .maps{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+  .maps figure{margin:0;border:1px solid var(--line);padding:10px}
+  .maps figcaption{font-weight:700;text-align:center;margin-bottom:6px}
+  .maps img{width:100%;height:auto;display:block;max-height:340px;object-fit:contain}
+  @media (max-width:640px){.maps{grid-template-columns:1fr}}
+  .seat-grid{display:block}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 22c0-5 4-8.5 9-8.5s9 3.5 9 8.5z"/></symbol></svg>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="tour">BTS WORLD TOUR | ARIRANG</div>
+    <h1>札幌・東京公演まとめ</h1>
+    <p>2026年12月14日時点の公式発表をもとに作成</p>
+    <p class="nav">会場別のページ：<a href="sapporo/">札幌版</a>　<a href="tokyo/">東京版</a></p>
+  </header>
+
+  <!-- 1. 公演日程 -->
+  <section>
+    <h2 class="sec-title">公演日程・会場</h2>
+    <div class="sec-body">
+      <div class="h3" style="margin-top:4px">札幌：大和ハウス プレミストドーム（札幌ドーム）で2公演</div>
+      <table class="big">
+        <tr><th>公演日</th><th>開場</th><th>開演</th></tr>
+        <tr><td class="h">2027/3/27（土）</td><td>15:00</td><td>17:00</td></tr>
+        <tr><td class="h">2027/3/28（日）</td><td>14:00</td><td>16:00</td></tr>
+      </table>
+      <div class="h3">東京：MUFGスタジアム（国立競技場）で7公演</div>
+      <table class="big">
+        <tr><th>公演日</th><th>開場</th><th>開演</th></tr>
+        <tr><td class="h">2027/4/8（木）</td><td>15:00</td><td>18:00</td></tr>
+        <tr><td class="h">2027/4/10（土）</td><td>15:00</td><td>18:00</td></tr>
+        <tr><td class="h">2027/4/11（日）</td><td>15:00</td><td>18:00</td></tr>
+        <tr><td class="h">2027/4/24（土）</td><td>15:00</td><td>18:00</td></tr>
+        <tr><td class="h">2027/4/25（日）</td><td>15:00</td><td>18:00</td></tr>
+        <tr><td class="h">2027/4/27（火）</td><td>15:00</td><td>18:00</td></tr>
+        <tr><td class="h">2027/4/28（水）</td><td>13:00</td><td>16:00</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. 席種・料金 -->
+  <section>
+    <h2 class="sec-title">席種・チケット料金と特典</h2>
+    <div class="sec-body">
+      <div class="seat-grid">
+        <div>
+          <table>
+            <colgroup><col style="width:38%"><col></colgroup>
+            <tr><th>席種</th><th>料金（税込）</th></tr>
+            <tr><td class="h"><span class="chip" style="background:#e8202a"></span>VVIP席</td><td>65,000円</td></tr>
+            <tr><td class="h"><span class="chip" style="background:#f07c22"></span>VIP席</td><td>45,000円</td></tr>
+            <tr><td class="h"><span class="chip" style="background:#0a36b4"></span>SS席</td><td>35,000円</td></tr>
+            <tr><td class="h"><span class="chip" style="background:#a6cf3b"></span>S席</td><td>25,000円</td></tr>
+            <tr><td class="h"><span class="chip" style="background:#3d8fc4"></span>A席</td><td>20,000円（東京のみ）</td></tr>
+          </table>
+          <ul class="dots">
+            <li>3歳以上はチケットが必要。3歳未満は入場できない。</li>
+            <li>別途プレイガイド手数料がかかる。</li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="maps">
+        <figure><figcaption>札幌（A席なし）</figcaption><img src="sapporo/seatmap_sapporo.webp" alt="札幌ドームの座席レイアウト。中央にSTAGE、そのまわりにVVIP席（赤）、VIP席（オレンジ）、外側にSS席（青）、いちばん外側にS席（黄緑）"></figure>
+        <figure><figcaption>東京</figcaption><img src="tokyo/seatmap_tokyo.webp" alt="国立競技場の座席レイアウト。中央にX字形（斜め十字）のSTAGEと花道、そのまわりにVVIP席（赤）とVIP席（オレンジ）、外側にSS席（青）、さらに外側にS席（黄緑）、外周の左右（左上・左下・右上・右下）にA席（くすんだ青）"></figure>
+      </div>
+
+      <table style="margin-top:22px">
+        <tr><th>特典・販売条件</th><th>VVIP席</th><th>VIP席</th></tr>
+        <tr><td class="h">公演前サウンドチェック</td><td>参加可</td><td>―</td></tr>
+        <tr><td class="h">VVIP・VIP専用オリジナル商品</td><td>あり</td><td>あり</td></tr>
+        <tr><td class="h">優先入場レーン</td><td>―</td><td>あり</td></tr>
+        <tr><td class="h">一般販売</td><td>予定なし</td><td>予定なし</td></tr>
+      </table>
+      <ul class="dots" style="margin-top:10px">
+        <li>専用オリジナル商品は公演当日の入場時に1人1セット渡される。郵送や代理での受け取りはできない。</li>
+        <li>VVIP・VIP席の詳しい内容は「後日お知らせ」とされている。</li>
+      </ul>
+
+      <div class="h3">サウンドチェックはVVIP席だけ</div>
+      <ul class="dots">
+        <li>開場の約2時間前に入場する予定。具体的な時刻は後日発表。</li>
+        <li>サウンドチェックから本公演まで同じ席で見る。入場後は終演まで外に出られず、再入場もできない。</li>
+        <li>時間が急に変わる場合や、自分の都合で参加できなかった場合でも、払戻しはない。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. 先行抽選日程 -->
+  <section>
+    <h2 class="sec-title">先行抽選の日程</h2>
+    <div class="sec-body">
+      <p class="lead">申込期間は1〜5のどれも、初日13:00から最終日23:59まで</p>
+      <table>
+        <tr><th>No.</th><th>先行区分</th><th>申込期間</th><th>当落<br>（18時〜）</th><th>入金期限</th></tr>
+        <tr><td class="h">1</td><td class="h">JPFC限定 CD購入者先行</td><td>1/7（木）〜1/14（木）</td><td>1/29（金）</td><td>2/1（月）23:00</td></tr>
+        <tr><td class="h">2</td><td class="h">JPFC会員先行</td><td>1/27（水）〜2/1（月）</td><td>2/12（金）</td><td>2/15（月）23:00</td></tr>
+        <tr><td class="h">3</td><td class="h">MOBILE会員先行</td><td>2/10（水）〜2/15（月）</td><td>2/26（金）</td><td>2/28（日）23:00</td></tr>
+        <tr><td class="h">4</td><td class="h">GLOBAL/US 参加登録（Weverse）</td><td>2/15（月）〜2/18（木）</td><td>―</td><td>―</td></tr>
+        <tr><td class="h">5</td><td class="h">GLOBAL/US 抽選申込（ローチケ）</td><td>2/25（木）〜2/28（日）</td><td>3/4（木）</td><td>未発表</td></tr>
+      </table>
+      <p class="alert">GLOBAL/US会員は4と5の両方をしないと申し込めない。</p>
+      <ul class="dots">
+        <li>1〜3の入金は、日本国内のローソン・ミニストップ店舗でしかできない。</li>
+        <li>5の支払い方法・時期はまだ発表されていない。</li>
+        <li>SS席・S席・A席の一般販売があるかどうかはまだ発表されていない（VVIP・VIP席は一般販売なし）。</li>
+      </ul>
+
+      <div class="keep">
+      <div class="sub">JPFC会員限定　CD購入者先行の条件</div>
+      <div class="pink">購入・決済期間　2026/1/16（金）〜 2027/1/14（木）23:59</div>
+      <div class="box">
+        <ul class="dots">
+          <li>2027/1/15（金）6:00の時点でJPFCの会員であることが条件。</li>
+          <li>対象商品は下の表の8商品と、それを含むセット商品（2形態セット・3形態セット・8形態セットなど）。</li>
+          <li>買う場所は <b>BTS Weverse Shop（日本国内発送分）</b>か <b>UNIVERSAL MUSIC STORE</b> だけ。</li>
+          <li>Weverse Shopでコンビニ決済にした場合は、2027/1/14（木）23:59までに入金した注文だけが対象。</li>
+          <li>UNIVERSAL MUSIC STOREでは「CD購入者先行チケット抽選申込対象商品」を選んで買う必要がある。</li>
+          <li>UNIVERSAL MUSIC STOREの会員登録を1/14（木）23:59までに退会した場合、その注文は無効。</li>
+          <li>期間内なら過去の注文も使える。注文番号をいくつ持っていても、申込回数は増えない。</li>
+          <li>シリアルナンバーはなく、注文番号を1件入力して申し込む（Weverseの「代表注文番号」は不可）。</li>
+          <li>注文をキャンセル・返品すると、申込も当選も無効になる。落選しても商品の返品はできない。</li>
+        </ul>
+        <table class="items" style="margin-top:10px">
+          <tr><th>商品</th><th>販売形態</th><th>価格（税込）</th></tr>
+          <tr><td class="h">『'ARIRANG'』</td><td>[Rooted in Korea Ver.]、[Rooted in Music Ver.]</td><td>3,410円</td></tr>
+          <tr><td class="h">『'ARIRANG'(Living Legend Ver.)』</td><td>―</td><td>4,180円</td></tr>
+          <tr><td class="h">『'ARIRANG'(Standard Vinyl)』</td><td>[Group Red Vinyl]、[RM Silver Vinyl]、[Jin Pink Vinyl]、[SUGA Clear Vinyl]、[j-hope Cream Vinyl]、[Jimin Burgundy Vinyl]、[V Velvet Red Vinyl]、[Jung Kook Orchid Vinyl]</td><td>5,225円</td></tr>
+          <tr><td class="h">『'ARIRANG'(Modern Korea Vinyl)』</td><td>―</td><td>7,480円</td></tr>
+          <tr><td class="h">『'ARIRANG'(Deluxe Vinyl)』</td><td>[B&amp;W Ver.]、[Color Ver.]</td><td>8,800円</td></tr>
+          <tr><td class="h">『'ARIRANG'(T-shirt CD Box Set)』</td><td>―</td><td>9,570円</td></tr>
+          <tr><td class="h">『'ARIRANG'(613 Limited Edition Picture Disc Vinyl)』</td><td>―</td><td>8,800円</td></tr>
+          <tr><td class="h">『'ARIRANG'(NORMAL x CALVIN KLEIN SLEEPWEAR)』</td><td>―</td><td>22,440円</td></tr>
+        </table>
+        <p class="note">2026/12/14時点で販売終了の商品もあるが、再販の可能性もある。</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 枚数・入会期限・同行者 -->
+  <section>
+    <h2 class="sec-title">申込枚数・入会期限</h2>
+    <div class="sec-body">
+      <p class="lead">1会員・1公演あたりの上限と入会期限</p>
+      <table class="limit">
+        <tr><th>先行区分</th><th>上限</th><th>入会・決済期限</th><th>発券</th></tr>
+        <tr><td class="h">JPFC限定 CD先行</td><td>4枚</td><td>1/14（木）23:59までに入会<br><span class="note">（1/15 6:00時点の会員で判定）</span></td><td rowspan="3"><b>紙チケット</b><br>ローソン<br>ミニストップ</td></tr>
+        <tr><td class="h">JPFC会員</td><td>4枚</td><td>2/1（月）23:59までに入会<br><span class="note">（2/2 6:00時点の会員で判定）</span></td></tr>
+        <tr><td class="h">MOBILE会員</td><td>4枚</td><td>2/15（月）23:59</td></tr>
+        <tr><td class="h">GLOBAL/US</td><td>1枚</td><td>2/16（火）23:59 時点で会員<br><span class="note">（Weverse英語版では2/18（木）23:59で食い違いあり）</span></td><td>当日、会場で発券</td></tr>
+      </table>
+      <ul class="dots">
+        <li>CD先行・JPFC先行は、コンビニのオンライン決済で入会すると反映まで約3時間かかるので早めに入会する。</li>
+        <li>当選後にFC退会・会員期限切れだと入場できない。公演日まで期限が切れないか確認し、必要なら更新する。</li>
+        <li>MOBILEは1/12（火）12:00まで新規入会を停止中。既存会員も1/12 12:00以降に継続課金の再登録が必要。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title">同行者と申込ルール</h2>
+    <div class="sec-body">
+      <table class="comp">
+        <colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+        <tr><th>日本の先行の条件</th><th>① VVIP・VIP席</th><th>② SS・S・A席</th></tr>
+        <tr><td class="h">CD先行の同行者</td><td>JPFC会員<br><span class="note">（購入履歴は問わない）</span></td><td>非会員可</td></tr>
+        <tr><td class="h">JPFC先行の同行者</td><td>JPFC会員</td><td>非会員可</td></tr>
+        <tr><td class="h">MOBILE先行の同行者</td><td>MOBILE会員</td><td>非会員可</td></tr>
+        <tr><td class="h">希望席種</td><td>第2希望まで</td><td>第3希望まで</td></tr>
+        <tr><td class="h">本人確認</td><td>申込者と同行者全員<br><span class="note">（チケットに全員の名前が印字される）</span></td><td>会員をランダムに確認<br><span class="note">（同行者も確認される場合あり。チケットに印字された本人以外は入場できない）</span></td></tr>
+      </table>
+
+      <p class="alert">①と②は1公演につきそれぞれ1回ずつ申し込める。当選は1公演につき1席種だけ。</p>
+      <div class="warn">
+        <p class="warn-title"><span class="warn-tag">注意</span>入れ替え・重複・当選済み公演への申込は落選対象</p>
+        <ul class="dots">
+          <li>①は同行者も含めて1公演1回まで。申込者と同行者の入れ替えや、別グループでの重複申込は落選対象。</li>
+          <li>別の先行ですでに当選している公演に申し込むと、①②どちらの席種でも落選対象になる。</li>
+        </ul>
+      </div>
+      <p class="ex-legend"><svg class="pi" viewBox="0 0 24 24"><use href="#person"/></svg>＋<svg class="pi" viewBox="0 0 24 24"><use href="#person"/></svg>＝ 左が申込者、右が同行者（下は会員種別）</p>
+      <div class="ex-grid">
+        <div class="ex ok">
+          <p class="ex-title">○ OK例</p>
+          <div class="case ok">
+            <div class="case-body"><div class="case-head"><span class="ctag ">CD先行</span><span class="ctag s1">① VVIP・VIP</span></div><div class="people"><div class="pp"><svg class="pi jp" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem jp">JPFC</span></div><span class="plus">＋</span><div class="pp"><svg class="pi jp" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem jp">JPFC</span></div></div><span class="mark">○</span></div>
+            <p class="case-why">同行者はCDを買っていなくてもOK</p>
+          </div>
+          <div class="case ok">
+            <div class="case-body"><div class="case-head"><span class="ctag ">JPFC先行</span><span class="ctag s2">② SS・S・A</span></div><div class="people"><div class="pp"><svg class="pi jp" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem jp">JPFC</span></div><span class="plus">＋</span><div class="pp"><svg class="pi non" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem non">非会員</span></div></div><span class="mark">○</span></div>
+            <p class="case-why">②の同行者は非会員でもOK</p>
+          </div>
+          <div class="case ok">
+            <div class="case-body"><div class="case-head"><span class="ctag">MOBILE先行</span><span class="ctag s1">① VVIP・VIP</span></div><div class="people"><div class="pp"><svg class="pi mo" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem mo">MOBILE</span></div><span class="plus">＋</span><div class="pp"><svg class="pi mo" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem mo">MOBILE</span></div></div><span class="mark">○</span></div>
+            <p class="case-why">①の同行者はMOBILE会員ならOK</p>
+          </div>
+          <div class="case ok">
+            <div class="case-body"><div class="case-head"><span class="ctag ">同じ公演</span></div><div class="people"><div class="pp"><svg class="pi jp" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem jp">JPFC</span></div><span class="arrow">→</span><span class="chips vert"><span class="ctag s1">① 1回</span><span class="ctag s2">② 1回</span></span></div><span class="mark">○</span></div>
+            <p class="case-why">①と②に1回ずつ申し込める（当選は1席種だけ）</p>
+          </div>
+        </div>
+        <div class="ex ng">
+          <p class="ex-title">× NG例</p>
+          <div class="case ng">
+            <div class="case-body"><div class="case-head"><span class="ctag ">JPFC先行</span><span class="ctag s1">① VVIP・VIP</span></div><div class="people"><div class="pp"><svg class="pi jp" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem jp">JPFC</span></div><span class="plus">＋</span><div class="pp bad"><svg class="pi non" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem non">非会員</span></div></div><span class="mark">×</span></div>
+            <p class="case-why">①の同行者はJPFC会員が必要</p>
+          </div>
+          <div class="case ng">
+            <div class="case-body"><div class="case-head"><span class="ctag ">MOBILE先行</span><span class="ctag s1">① VVIP・VIP</span></div><div class="people"><div class="pp"><svg class="pi mo" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem mo">MOBILE</span></div><span class="plus">＋</span><div class="pp bad"><svg class="pi jp" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem jp">JPFC</span></div></div><span class="mark">×</span></div>
+            <p class="case-why">①の同行者もMOBILE会員が必要</p>
+          </div>
+          <div class="case ng">
+            <div class="case-body"><div class="case-head"><span class="ctag ">同じ公演</span><span class="ctag s1">① VVIP・VIP</span></div><div class="people"><div class="swap"><div class="row"><div class="pp"><svg class="pi jp" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem jp">Aさん</span></div><span class="plus">＋</span><div class="pp"><svg class="pi jp" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem jp">Bさん</span></div></div><div class="row"><div class="pp bad"><svg class="pi jp" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem jp">Bさん</span></div><span class="plus">＋</span><div class="pp bad"><svg class="pi jp" viewBox="0 0 24 24"><use href="#person"/></svg><span class="mem jp">Aさん</span></div></div></div></div><span class="mark">×</span></div>
+            <p class="case-why">申込者と同行者を入れ替えて重ねて申し込むと落選対象</p>
+          </div>
+          <div class="case ng">
+            <div class="case-body"><div class="case-head"><span class="ctag">同じ公演</span></div><div class="people free"><span class="ctag won">CD先行で当選</span><span class="arrow">→</span><span class="ctag bad">JPFC先行でも申込</span></div><span class="mark">×</span></div>
+            <p class="case-why">当選済みの公演にまた申し込むと落選対象</p>
+          </div>
+        </div>
+      </div>
+      <ul class="dots">
+        <li>JPFCはWeverse会員が前提で、Weverseは日本など韓国以外の国籍だと<b>16歳未満は利用不可</b>。そのため16歳未満は<b>CD先行・JPFC先行の①の同行者になれない</b>（公演ページに明記はなく、規約からの判断）。</li>
+        <li>MOBILE会員の年齢条件は公式に記載なし。②は同行者が非会員でもよいので、16歳未満でも申し込める（3歳以上はチケットが必要）。</li>
+        <li>当選・入金したあとは、席種の変更もキャンセルもできない。</li>
+        <li>①は、複数の会員資格があってもその先行の会員情報で申し込む（ほかの会員情報だと抽選対象外）。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 当日の本人確認と入場 -->
+  <section>
+    <h2 class="sec-title">当日の本人確認と入場</h2>
+    <div class="sec-body">
+      <div class="h3">日本の先行：本人確認に必要なもの（原本）</div>
+      <ul class="dots">
+        <li>会員証の画面：FCはONLINE MEMBERSHIP CARD（「BA」から始まる9桁。<b>スクリーンショットは不可</b>）、MOBILEはMY PAGE画面のモバイルID。</li>
+        <li>会場付近は電波が不安定なことがあるので、FCの会員証はWeverseアプリで<b>オフライン保存</b>推奨（ブラウザ不可）。<br>保存方法：Weverseのホーム下部［More（…）］＞［メンバーシップ］＞［ONLINE MEMBERSHIP CARD(JP)］＞［オフライン保存］</li>
+        <li>身分証1点：顔写真付き学生証／パスポート／顔写真付きマイナンバーカード／運転免許証／顔写真付きクレジットカード／在留カード／顔写真付き障害者手帳。</li>
+        <li>コピーや期限切れのものは使えない。パスポート以外は日本で発行されたものに限る。</li>
+      </ul>
+
+      <div class="keep">
+      <div class="h3">GLOBAL/US：本人確認とチケットの引き換え</div>
+      <ul class="dots">
+        <li>チケットは公演当日、会場で開場時間から引き換える。</li>
+        <li>必要なもの：ONLINE MEMBERSHIP CARD（<b>スクリーンショットは不可</b>）、身分証1点、当選メールかローチケの「当選画面」を印刷した紙。</li>
+        <li><b>印刷した紙を忘れると、チケットを引き換えられない。</b></li>
+        <li>身分証はパスポートか、日本で発行された身分証でローマ字の氏名が書かれているもの。</li>
+      </ul>
+      </div>
+
+      <div class="h3">チケット・入場の注意</div>
+      <ul class="dots">
+        <li>当選したあとにFCを退会、または会員期限が切れている場合は入場できない。</li>
+        <li>紙チケットをなくしたり忘れたりすると、理由にかかわらず入場できない。再発行もない。</li>
+        <li>転売・譲渡は禁止。家族や友人に無償でゆずる場合も含む。</li>
+        <li>座席レイアウトは予告なく変わることがある。変更や見えにくい席を理由にした返金・振替はない。</li>
+      </ul>
+
+      <div class="h3">東京公演だけの会場ルール</div>
+      <ul class="dots">
+        <li>会場内では傘を使えない。天候不良への備えは自分でしておく。</li>
+        <li>アリーナ席は、水以外の飲食物を持ち込めない。</li>
+        <li>公演中のジャンプは禁止（施設保護と、周辺の建物が揺れて近隣の迷惑になるため）。</li>
+        <li>MUFGスタジアムの敷地内（観客席を含む）は全面禁煙。電子たばこ・無煙たばこも不可。近隣施設や公道での喫煙も控える。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 問い合わせ先 -->
+  <section>
+    <h2 class="sec-title">問い合わせ先</h2>
+    <div class="sec-body">
+      <ul class="dots">
+        <li>公演について（札幌）：WESS（<a href="https://wess.jp/contact/">wess.jp/contact</a>）</li>
+        <li>公演について（東京）：DISK GARAGE（<a href="https://info.diskgarage.com">info.diskgarage.com</a>）</li>
+        <li>チケットについて：ローソンチケットインフォメーション（<a href="https://faq.l-tike.com/">faq.l-tike.com</a>）</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 出典 -->
+  <section>
+    <h2 class="sec-title" style="font-size:18px">出典（公式）</h2>
+    <div class="sec-body src">
+      <ul class="dots">
+        <li>BTS JAPAN OFFICIAL SITE「<a href="https://bts-official.jp/news/c97a832ac90b">[北海道・東京] 公演追加開催決定！</a>」（2026.12.14）</li>
+        <li>BTS JAPAN OFFICIAL SITE「<a href="https://bts-official.jp/news/e243d7df372a">CD購入者先行チケット抽選受付 対象商品・対象販売ストアのご案内</a>」（12/14追記）</li>
+        <li>HYBE JAPAN 特設サイト「<a href="https://www.hybejapan-concert.com/statics/bts_arirang_in_japan">BTS WORLD TOUR 'ARIRANG' IN JAPAN</a>」</li>
+        <li>Weverse「<a href="https://weverse.io/inapp/policies/terms/ja.html">統合利用規約</a>」第4条（2026年6月1日適用）</li>
+        <li>Weverse「<a href="https://weverse.io/bts/notice/41770">ARMY Membership (GLOBAL/US) Holder Advance Raffle Entry Information</a>」</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
