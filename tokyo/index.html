@@ -194,6 +194,15 @@
   .hero .nav{margin-top:10px;font-size:14px}
   .hero .nav a{color:#fff;font-weight:700;text-decoration:underline}
   @media print{.hero .nav{display:none}}
+  .meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:10px 2px 0;font-size:13px;color:var(--muted)}
+  .meta .date{margin-left:auto}
+  .meta .nav a{color:var(--red);font-weight:700;margin-right:8px}
+  .meta + section{margin-top:12px}
+  @media print{
+    .meta{margin:4px 0 0;font-size:9px}
+    .meta .nav{display:none}
+    .meta + section{margin-top:6px}
+  }
 </style>
 </head>
 <body>
@@ -203,9 +212,8 @@
   <header class="hero">
     <div class="tour">BTS WORLD TOUR | ARIRANG</div>
     <h1>東京公演まとめ</h1>
-    <p>2026年12月14日時点の公式発表をもとに作成</p>
-    <p class="nav"><a href="../">札幌・東京の統合版はこちら</a></p>
   </header>
+  <div class="meta"><span class="nav"><a href="../">札幌・東京の統合版はこちら</a></span><span class="date">2026年12月14日時点の公式発表をもとに作成</span></div>
 
   <!-- 1. 公演日程 -->
   <section>
