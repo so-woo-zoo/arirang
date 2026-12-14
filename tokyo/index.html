@@ -111,6 +111,27 @@
     .seat-grid{grid-template-columns:1fr}
     table{font-size:13px} .big td{font-size:15px}
     .bar{flex-direction:column} .bar .r{font-size:15px}
+    .ex-grid{grid-template-columns:minmax(0,1fr)}
+    .ex,.case,.case-body,.people{min-width:0}
+    .case-body{grid-template-columns:76px minmax(0,1fr) 20px !important}
+    .people.free{flex-wrap:wrap;justify-content:center;gap:4px 6px}
+    .people{--pw:50px}
+    .case{padding:8px 10px}
+    .case-body{grid-template-columns:84px 1fr 22px;column-gap:6px}
+    .people{--pw:54px;column-gap:6px}
+    .items{font-size:11px}
+    .items th,.items td{padding:4px 5px}
+    .items td:nth-child(2){font-size:.85em;word-break:break-all}
+    table{overflow-wrap:anywhere}
+    .items{table-layout:fixed;width:100%}
+    .items th:nth-child(1){width:44%} .items th:nth-child(2){width:34%} .items th:nth-child(3){width:22%}
+    .items td:nth-child(1){overflow-wrap:break-word;word-break:normal;font-size:.95em}
+    .items td:nth-child(2){font-size:.8em}
+    .items th:nth-child(3){white-space:normal}
+    .dates > div + div .h3{margin-top:22px !important}
+    .comp col:first-child{width:28% !important}
+    .comp th:first-child,.comp td:first-child{white-space:normal}
+    .comp th,.comp td{padding:5px 5px}
   }
   @page{size:A4;margin:9mm 9mm}
   @media print{
